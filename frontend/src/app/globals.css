@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+:root {
+  --background: #080808;
+  --foreground: #f5f5f5;
+  --aws-orange: #ff9900;
+  --pink: #ff4f9a;
+  --purple: #b64dff;
+  --blue: #168bff;
+  --green: #61e83f;
+  --border: #353535;
+  --muted: #b6b6b6;
+  --surface: #141414;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.primary-button {
+  background: var(--aws-orange);
+  color: #080808;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}

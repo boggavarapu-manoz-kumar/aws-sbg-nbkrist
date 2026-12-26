@@ -45,7 +45,10 @@ const TEAM_MEMBERS = [
     {
         name: "P.Mohan Krishna",
         role: "Technical Lead",
-        image: "",
+        image: "/images/team/mohan.jpeg",
+        imagePosition: "52% 26%",
+        imageScale: 1.42,
+        imageOrigin: "52% 28%",
         github: "https://github.com/mohankrishna76808928487",
         linkedin: "https://www.linkedin.com/in/mohan-krishna-pendyala-34aa082b2/",
         email: "mohankrishna7680892848@gmail.com",

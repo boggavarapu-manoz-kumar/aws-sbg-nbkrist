@@ -15,7 +15,13 @@ import {
 
 function EventDetailContent() {
   const params = useParams();
-  const slug = typeof params?.slug === "string" ? params.slug : "";
+  const rawSlug = typeof params?.slug === "string" ? params.slug : "";
+  let slug = rawSlug;
+  try {
+    slug = decodeURIComponent(rawSlug);
+  } catch {
+    slug = rawSlug;
+  }
 
   const [event, setEvent] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -56,10 +62,25 @@ function EventDetailContent() {
   }, [slug]);
 
   const handleCopyLink = async () => {
+    const canonicalSlug = event?.slug || slug;
+    const shareUrl = `${window.location.origin}/events/${encodeURIComponent(canonicalSlug)}`;
+
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(shareUrl);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = shareUrl;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 2400);
     } catch {
       setCopied(false);
     }

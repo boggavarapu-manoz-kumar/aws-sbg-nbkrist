@@ -197,6 +197,18 @@ function getTestFixtureEvents() {
 }
 
 export function seedInitialEvents(db, logger, { isTest = false } = {}) {
+  // Auto-heal previous 2026-11-26 date if already seeded in an existing SQLite file
+  if (!isTest) {
+    db.prepare(`
+      UPDATE events
+      SET start_time = '2025-11-26T13:30:00.000Z',
+          end_time = '2025-11-26T15:30:00.000Z',
+          updated_at = ?
+      WHERE slug = 'build-deploy-from-front-end-development-to-aws-hosting'
+        AND start_time = '2026-11-26T13:30:00.000Z'
+    `).run(new Date().toISOString());
+  }
+
   const row = db.prepare("SELECT COUNT(*) AS count FROM events").get();
   if (row && row.count > 0) {
     return 0;

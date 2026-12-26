@@ -74,7 +74,7 @@ const Home = () => {
       hero
       className="flex flex-col items-center gap-10 py-10 md:py-16 lg:flex-row lg:justify-between lg:gap-12"
     >
-      <Reveal className="flex w-full flex-1 flex-col gap-4">
+      <Reveal className="relative z-20 flex w-full flex-1 flex-col gap-4">
         <h1 className="font-mono text-3xl leading-tight tracking-wider sm:text-5xl lg:text-6xl">
           AWS Student Builder Group
         </h1>
@@ -160,7 +160,7 @@ const Home = () => {
 
       <Reveal
         delay={120}
-        className="flex w-full flex-1 justify-center lg:justify-end"
+        className="relative z-10 flex w-full flex-1 justify-center lg:justify-end"
       >
         <TileArtwork />
       </Reveal>

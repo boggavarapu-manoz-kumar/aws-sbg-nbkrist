@@ -8,7 +8,7 @@ import InteractivePixel from "./InteractivePixel";
 const TEAM_MEMBERS = [
     {
         name: "B.Manoj Kumar",
-        role: "AWS SDG LEAD",
+        role: "AWS SBG LEAD",
         image: "/images/team/manoj.png",
         imagePosition: "50% 16%",
         imageScale: 1.2,

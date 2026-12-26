@@ -72,7 +72,7 @@ const STATIC_SEARCH_ITEMS = [
     id: "team-manoj",
     group: "Team",
     title: "B.Manoj Kumar",
-    subtitle: "AWS SDG LEAD",
+    subtitle: "AWS SBG LEAD",
     keywords: "manoj kumar lead aws sbg",
     href: "#team",
     kind: "hash",
@@ -219,9 +219,8 @@ const Navbar = () => {
       id: `ev-${ev.id}`,
       group: "Events",
       title: ev.title,
-      subtitle: `${CATEGORY_META[ev.category]?.label || ev.category} · ${
-        MODE_LABELS[ev.mode] || ev.mode
-      } · ${ev.venue}`,
+      subtitle: `${CATEGORY_META[ev.category]?.label || ev.category} · ${MODE_LABELS[ev.mode] || ev.mode
+        } · ${ev.venue}`,
       badge:
         ev.status === "ongoing"
           ? "LIVE"
@@ -358,19 +357,17 @@ const Navbar = () => {
                   <a
                     href={link.href}
                     onClick={() => handleLinkClick(link.label)}
-                    className={`group relative inline-block py-1.5 text-sm font-medium transition-colors duration-200 ${
-                      isActive
+                    className={`group relative inline-block py-1.5 text-sm font-medium transition-colors duration-200 ${isActive
                         ? "text-white"
                         : "text-[#b6b6b6] hover:text-white"
-                    }`}
+                      }`}
                   >
                     {link.label}
                     <span
-                      className={`pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-center bg-white transition-transform duration-300 ease-out ${
-                        isActive
+                      className={`pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-center bg-white transition-transform duration-300 ease-out ${isActive
                           ? "scale-x-100"
                           : "scale-x-0 group-hover:scale-x-100"
-                      }`}
+                        }`}
                     />
                   </a>
                 </li>
@@ -383,11 +380,10 @@ const Navbar = () => {
             aria-label="Toggle search (Ctrl+K)"
             aria-expanded={searchOpen}
             onClick={() => setSearchOpen((prev) => !prev)}
-            className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[#b6b6b6] transition-colors duration-200 hover:border-[#454545] hover:bg-[#141414] hover:text-white ${
-              searchOpen
+            className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[#b6b6b6] transition-colors duration-200 hover:border-[#454545] hover:bg-[#141414] hover:text-white ${searchOpen
                 ? "border-white bg-[#141414] text-white"
                 : "border-transparent"
-            }`}
+              }`}
           >
             <svg
               className="h-[17px] w-[17px]"
@@ -444,16 +440,14 @@ const Navbar = () => {
             className="relative flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-[#353535] bg-[#141414] transition-colors hover:border-white"
           >
             <span
-              className={`h-[1.5px] w-5 bg-white transition-all duration-200 ${
-                mobileOpen ? "translate-y-[3.75px] rotate-45" : ""
-              }`}
+              className={`h-[1.5px] w-5 bg-white transition-all duration-200 ${mobileOpen ? "translate-y-[3.75px] rotate-45" : ""
+                }`}
             />
             <span
-              className={`h-[1.5px] bg-white transition-all duration-200 ${
-                mobileOpen
+              className={`h-[1.5px] bg-white transition-all duration-200 ${mobileOpen
                   ? "w-5 -translate-y-[3.75px] -rotate-45"
                   : "w-3.5 self-end mr-2.5"
-              }`}
+                }`}
             />
           </button>
         </div>
@@ -528,9 +522,8 @@ const Navbar = () => {
                           type="button"
                           onMouseEnter={() => setHighlightedIdx(idx)}
                           onClick={() => navigateToResult(item)}
-                          className={`flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left transition-colors ${
-                            isHighlighted ? "bg-[#161616]" : "hover:bg-[#131313]"
-                          }`}
+                          className={`flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left transition-colors ${isHighlighted ? "bg-[#161616]" : "hover:bg-[#131313]"
+                            }`}
                         >
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
@@ -539,13 +532,12 @@ const Navbar = () => {
                               </span>
                               {item.badge && (
                                 <span
-                                  className={`font-mono text-[10px] ${
-                                    item.badge === "LIVE"
+                                  className={`font-mono text-[10px] ${item.badge === "LIVE"
                                       ? "text-[#69E83F]"
                                       : item.badge === "UPCOMING"
                                         ? "text-white"
                                         : "text-[#666666]"
-                                  }`}
+                                    }`}
                                 >
                                   · {item.badge}
                                 </span>
@@ -561,11 +553,10 @@ const Navbar = () => {
 
                           <span
                             aria-hidden="true"
-                            className={`shrink-0 font-mono text-xs transition-transform ${
-                              isHighlighted
+                            className={`shrink-0 font-mono text-xs transition-transform ${isHighlighted
                                 ? "translate-x-0.5 text-white"
                                 : "text-[#525252]"
-                            }`}
+                              }`}
                           >
                             -&gt;
                           </span>
@@ -591,11 +582,10 @@ const Navbar = () => {
 
       {/* Mobile Grid Menu */}
       <div
-        className={`overflow-hidden px-5 transition-all duration-300 ease-out md:hidden ${
-          mobileOpen
+        className={`overflow-hidden px-5 transition-all duration-300 ease-out md:hidden ${mobileOpen
             ? "max-h-[420px] pb-5 opacity-100"
             : "pointer-events-none max-h-0 pb-0 opacity-0"
-        }`}
+          }`}
       >
         <div className="overflow-hidden rounded-xl border border-[#353535] bg-[#0d0d0d]">
           <ul className="grid grid-cols-2 divide-x divide-y divide-[#222222]">
@@ -611,11 +601,10 @@ const Navbar = () => {
                   <a
                     href={link.href}
                     onClick={() => handleLinkClick(link.label)}
-                    className={`group flex items-center justify-between px-4 py-4 transition-colors duration-200 ${
-                      isActive
+                    className={`group flex items-center justify-between px-4 py-4 transition-colors duration-200 ${isActive
                         ? "bg-white text-[#080808]"
                         : "text-[#b6b6b6] hover:bg-[#141414] hover:text-white"
-                    }`}
+                      }`}
                   >
                     <span className="relative py-0.5 text-sm font-medium">
                       {link.label}
@@ -624,9 +613,8 @@ const Navbar = () => {
                       )}
                     </span>
                     <span
-                      className={`font-mono text-xs ${
-                        isActive ? "text-[#080808]/70" : "text-[#555555]"
-                      }`}
+                      className={`font-mono text-xs ${isActive ? "text-[#080808]/70" : "text-[#555555]"
+                        }`}
                     >
                       0{idx + 1}
                     </span>

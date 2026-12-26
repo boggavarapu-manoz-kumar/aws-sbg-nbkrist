@@ -79,7 +79,7 @@ export function loadConfig(overrides = {}) {
 
   const rawOrigins = (env.CORS_ORIGINS || "http://localhost:3000")
     .split(",")
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, "").toLowerCase())
     .filter(Boolean);
 
   const dbPathRaw = env.DB_PATH || "./data/awssbg.sqlite";

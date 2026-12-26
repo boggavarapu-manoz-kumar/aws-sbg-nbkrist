@@ -284,6 +284,22 @@ describe("AWS SBG Backend API Integration", () => {
     assert.equal(csrfRes.status, 403);
     const csrfJson = await csrfRes.json();
     assert.equal(csrfJson.error.code, "FORBIDDEN_ORIGIN");
+
+    // Same-origin Vercel rewrite proxy request with X-Requested-With is allowed
+    const proxiedLoginRes = await fetch(`${baseUrl}/api/v1/auth/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Origin: "https://aws-sbg-nbkrist.vercel.app",
+        "X-Forwarded-Host": "aws-sbg-nbkrist.vercel.app",
+        "X-Requested-With": "awssbg-web",
+      },
+      body: JSON.stringify({
+        username: "admin",
+        password: "TestAdminPassword!2026",
+      }),
+    });
+    assert.equal(proxiedLoginRes.status, 200);
   });
 
   it("revokes JWT server-side immediately on logout", async () => {

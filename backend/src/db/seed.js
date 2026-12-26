@@ -82,9 +82,9 @@ function getProductionInitialEvents() {
       venue: "Online Event · AWS SBG NBKRIST",
       speaker:
         "B. Manoj Kumar, N. Praveen Kumar, P. Mohan Krishna & G. Venkata Eswar Kumar",
-      // Thursday, Nov 26, 2026 · 7:00 PM – 9:00 PM IST (UTC+5:30)
-      start_time: "2026-11-26T13:30:00.000Z",
-      end_time: "2026-11-26T15:30:00.000Z",
+      // Conducted past workshop: Nov 26 · 7:00 PM – 9:00 PM IST (UTC+5:30)
+      start_time: "2025-11-26T13:30:00.000Z",
+      end_time: "2025-11-26T15:30:00.000Z",
       meetup_url: `${GROUP_MEETUP_BASE}/events/317579385/`,
       banner_url:
         "https://res.cloudinary.com/wanqtjyl/image/upload/v1798271828/awssbg/events/tm336yvzofjzraxojxkv.jpg",

@@ -17,7 +17,7 @@ services:
       - key: DB_PATH
         value: ./data/awssbg.sqlite
       - key: SEED_DEMO_EVENTS
-        value: "false"
+        value: "true"
       - key: ALLOWED_COLLEGE_EMAIL_DOMAIN
         value: nbkrist.org
       - key: EVENTS_CACHE_TTL_MS

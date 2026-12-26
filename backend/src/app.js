@@ -45,7 +45,7 @@ export function createApp(config) {
   const db = createDatabase(config.dbPath, logger);
 
   if (config.seedDemoEvents) {
-    seedInitialEvents(db, logger);
+    seedInitialEvents(db, logger, { isTest: config.nodeEnv === "test" });
   }
 
   const cache = new TtlCache({

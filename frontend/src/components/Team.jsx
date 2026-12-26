@@ -1,49 +1,62 @@
 import React from "react";
+import Link from "next/link";
 import PageContainer from "./PageContainer";
 import ProfileCard from "./ProfileCard";
 import Reveal from "./Reveal";
+import InteractivePixel from "./InteractivePixel";
 
 const TEAM_MEMBERS = [
     {
         name: "B.Manoj Kumar",
         role: "AWS SDG LEAD",
-        image:
-            "https://media.licdn.com/dms/image/v2/D5603AQEjNxxxiMkJ0g/profile-displayphoto-scale_200_200/B56aJE2M6dKsAc-/0/1796451394891?e=2147483647&v=beta&t=EXAjul71s-qC9bTabuoz5xblu9FzPmM6I-9RDu8fMvk",
-        github: "https://github.com/",
-        linkedin: "https://in.linkedin.com/in/manojboggavarapu",
-        email: "example@example.com",
+        image: "/images/team/manoj.png",
+        imagePosition: "50% 16%",
+        imageScale: 1.2,
+        imageOrigin: "50% 18%",
+        github: "https://github.com/boggavarapu-manoz-kumar",
+        linkedin: "https://www.linkedin.com/in/manojboggavarapu/",
+        email: "manozkumarboggavarapu@gmail.com",
     },
     {
         name: "G.Venkata Eswar Kumar",
         role: "Technical Events & Programs Lead",
-        image: "",
-        github: "https://github.com/",
-        linkedin: "https://linkedin.com/",
-        email: "example@example.com",
+        image: "/images/team/eswar.jpeg",
+        imagePosition: "50% 34%",
+        imageScale: 1.5,
+        imageOrigin: "50% 34%",
+        github: "https://github.com/blazexr-in",
+        linkedin: "https://www.linkedin.com/in/eswar-gadiparthi-35742838a/",
+        email: "gadiparthieswar2@gmail.com",
     },
     {
         name: "K.Balaji Sudarshan Reddy",
         role: "Software Development Lead",
-        image: "",
-        github: "https://github.com/",
-        linkedin: "https://linkedin.com/",
-        email: "example@example.com",
+        image: "/images/team/balaji.jpeg",
+        imagePosition: "46% 24%",
+        imageScale: 1.15,
+        imageOrigin: "46% 26%",
+        github: "https://github.com/balajisudarshan",
+        linkedin: "https://www.linkedin.com/in/balaji-sudarshan-reddy-kondreddy-9449a3320/",
+        email: "kondreddy2007@gmail.com",
     },
     {
         name: "P.Mohan Krishna",
         role: "Technical Lead",
         image: "",
-        github: "https://github.com/",
-        linkedin: "https://linkedin.com/",
-        email: "example@example.com",
+        github: "https://github.com/mohankrishna76808928487",
+        linkedin: "https://www.linkedin.com/in/mohan-krishna-pendyala-34aa082b2/",
+        email: "mohankrishna7680892848@gmail.com",
     },
     {
         name: "N.Praveen Kumar",
         role: "Community & Outreach Lead",
-        image: "",
-        github: "https://github.com/",
-        linkedin: "https://linkedin.com/",
-        email: "example@example.com",
+        image: "/images/team/praveen.png",
+        imagePosition: "50% 14%",
+        imageScale: 1,
+        imageOrigin: "50% 18%",
+        github: "https://github.com/nasinapraveenkumar",
+        linkedin: "https://www.linkedin.com/in/praveen-kumar-nasina-5846812b6/",
+        email: "nasinapraveenkumar@gmail.com",
     },
 ];
 
@@ -51,29 +64,23 @@ const Team = () => {
     return (
         <section className="relative overflow-hidden">
             {/* Top-left corner pixel accent */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-0 top-0 grid grid-cols-3"
-            >
+            <div className="absolute left-0 top-0 z-20 grid grid-cols-3">
                 <span className="h-7 w-7 bg-[#141414]" />
                 <span className="h-7 w-7 bg-transparent" />
                 <span className="h-7 w-7 bg-[#111111]" />
                 <span className="h-7 w-7 bg-transparent" />
-                <span className="h-7 w-7 bg-[#ff7900]" />
+                <InteractivePixel initialColor="#FF7900" className="h-7 w-7" />
                 <span className="h-7 w-7 bg-transparent" />
                 <span className="h-7 w-7 bg-[#111111]" />
             </div>
 
             {/* Bottom-right corner pixel accent */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 right-0 grid grid-cols-3"
-            >
+            <div className="absolute bottom-0 right-0 z-20 grid grid-cols-3">
                 <span className="h-7 w-7 bg-transparent" />
                 <span className="h-7 w-7 bg-transparent" />
                 <span className="h-7 w-7 bg-[#111111]" />
                 <span className="h-7 w-7 bg-transparent" />
-                <span className="h-7 w-7 bg-[#ff7900]" />
+                <InteractivePixel initialColor="#FF7900" className="h-7 w-7" />
                 <span className="h-7 w-7 bg-[#141414]" />
                 <span className="h-7 w-7 bg-[#111111]" />
                 <span className="h-7 w-7 bg-[#141414]" />
@@ -110,6 +117,37 @@ const Team = () => {
                         </Reveal>
                     ))}
                 </div>
+
+                {/* Join Our Team Editorial CTA */}
+                <Reveal
+                    delay={120}
+                    className="mt-12 flex flex-col items-start justify-between gap-5 rounded-lg border border-[#242424] bg-[#0c0c0c] p-6 sm:flex-row sm:items-center sm:p-7"
+                >
+                    <div>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#ff7900]">
+                            Student Builders · NBKRIST
+                        </span>
+                        <h3 className="mt-1.5 font-mono text-lg text-white sm:text-xl">
+                            Want to become part of our team?
+                        </h3>
+                        <p className="mt-1 text-sm text-[#9a9a9a]">
+                            Share your roll number, college email, branch, and skills to join the AWS SBG core team.
+                        </p>
+                    </div>
+
+                    <Link
+                        href="/join-team"
+                        className="group inline-flex shrink-0 items-center gap-2 rounded border border-white bg-white px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#080808] transition-colors duration-200 hover:bg-transparent hover:text-white"
+                    >
+                        <span>Apply to Join Team</span>
+                        <span
+                            aria-hidden="true"
+                            className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+                        >
+                            -&gt;
+                        </span>
+                    </Link>
+                </Reveal>
 
                 {/* Bottom AWS Divider */}
                 <Reveal

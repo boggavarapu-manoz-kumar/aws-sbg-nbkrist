@@ -1,0 +1,20 @@
+{
+  "name": "awssbg-backend",
+  "version": "1.0.0",
+  "description": "Production-grade Express + SQLite backend for AWS Student Builder Group NBKRIST",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "dev": "node --watch --no-warnings=ExperimentalWarning src/server.js",
+    "start": "node --no-warnings=ExperimentalWarning src/server.js",
+    "test": "node --test --no-warnings=ExperimentalWarning tests/*.test.js",
+    "hash-password": "node src/scripts/hashPassword.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.0",
+    "express": "^5.1.0"
+  }
+}

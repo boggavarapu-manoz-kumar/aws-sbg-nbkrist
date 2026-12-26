@@ -1,8 +1,8 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
-import TileArtwork from "@/components/TileArtWork";
 import Home from "@/components/Home";
 import About from "@/components/About";
+import Events from "@/components/Events";
 import Team from "@/components/Team";
 import GetInTouch from "@/components/GetInTouch";
 
@@ -19,6 +19,8 @@ export default function Page() {
       <Home />
       <SectionDivider />
       <About />
+      <SectionDivider />
+      <Events />
       <SectionDivider />
       <Team />
       <SectionDivider />

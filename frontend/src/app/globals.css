@@ -27,6 +27,25 @@ body {
   color: var(--foreground);
 }
 
+/* Custom Brand Text Selection (replaces default OS blue) */
+::selection {
+  background: #ff7900;
+  color: #080808;
+  text-shadow: none;
+}
+
+::-moz-selection {
+  background: #ff7900;
+  color: #080808;
+  text-shadow: none;
+}
+
+code::selection,
+pre::selection {
+  background: rgba(255, 121, 0, 0.32);
+  color: #ffffff;
+}
+
 .primary-button {
   background: var(--aws-orange);
   color: #080808;
@@ -35,4 +54,256 @@ body {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
+}
+
+/* Kinetic Geometric Motifs (GPU-composited only, distinct from Home TileArtwork) */
+@keyframes orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes beacon-ring {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes bar-wave {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes tile-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-slow 14s linear infinite;
+}
+
+.animate-beacon-ring {
+  animation: beacon-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-bar-wave {
+  transform-origin: bottom;
+  animation: bar-wave 2.4s ease-in-out infinite;
+}
+
+.animate-tile-drift {
+  animation: tile-drift 4.6s ease-in-out infinite;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.event-pass-enter {
+  animation: card-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.event-pass {
+  position: relative;
+  transition:
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.event-pass:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.event-pass-bracket {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.event-pass:hover .event-pass-bracket {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-slow,
+  .animate-beacon-ring,
+  .animate-bar-wave,
+  .animate-tile-drift,
+  .event-pass-enter {
+    animation: none;
+  }
+  .event-pass:hover {
+    transform: none;
+  }
+}
+
+/* Professional Precision Cursor (fine-pointer desktop only) */
+@media (hover: hover) and (pointer: fine) {
+  html.has-precision-cursor,
+  html.has-precision-cursor * {
+    cursor: none !important;
+  }
+
+  html.has-precision-cursor input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+  html.has-precision-cursor textarea,
+  html.has-precision-cursor [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+.precision-cursor-anchor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 140ms ease-out;
+}
+
+/* Zero-lag architectural diamond core (centered strictly on anchor 0,0) */
+.precision-cursor-diamond {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: #ffffff;
+  transform: translate(-50%, -50%) rotate(45deg);
+  transition:
+    background-color 150ms ease-out,
+    width 150ms ease-out,
+    height 150ms ease-out,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.precision-cursor-diamond[data-hover="true"] {
+  width: 5px;
+  height: 5px;
+  background-color: #ff7900;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.precision-cursor-diamond[data-pressed="true"] {
+  width: 4px;
+  height: 4px;
+}
+
+/* Editorial vertical precision bar when dragging to highlight/copy text */
+.precision-cursor-diamond[data-selecting="true"] {
+  width: 2px;
+  height: 20px;
+  background-color: #ff7900;
+  transform: translate(-50%, -50%) rotate(0deg);
+  box-shadow:
+    0 -10px 0 -0.25px #ff7900,
+    0 10px 0 -0.25px #ff7900;
+}
+
+/* Tight 4-corner architectural reticle (centered strictly on anchor 0,0) */
+.precision-cursor-reticle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%) rotate(0deg);
+  transition:
+    width 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.precision-cursor-reticle[data-hover="true"] {
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.precision-cursor-reticle[data-pressed="true"] {
+  width: 16px;
+  height: 16px;
+}
+
+.reticle-corner {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-color: rgba(255, 255, 255, 0.55);
+  transition: border-color 180ms ease-out;
+}
+
+.precision-cursor-reticle[data-hover="true"] .reticle-corner {
+  border-color: #ff7900;
+}
+
+.precision-cursor-reticle[data-pressed="true"] .reticle-corner {
+  border-color: #ffffff;
+}
+
+.reticle-tl {
+  top: 0;
+  left: 0;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.reticle-tr {
+  top: 0;
+  right: 0;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+.reticle-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.reticle-br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
 }

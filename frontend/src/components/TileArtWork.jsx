@@ -1,85 +1,191 @@
+"use client";
 
-const tiles = [
-    { x: "32%", y: "2%", color: "#F04491", shape: "bow" },
-    { x: "72%", y: "4%", color: "#FF7900", shape: "half" },
-    { x: "16%", y: "28%", color: "#B64DFF", shape: "curve" },
-    { x: "52%", y: "28%", color: "#168BFF", shape: "dots" },
-    { x: "72%", y: "28%", color: "#69E83F", shape: "arc" },
-    { x: "72%", y: "53%", color: "#FF7900", shape: "curve" },
-    { x: "52%", y: "75%", color: "#F04491", shape: "blob" },
+import React, { useState } from "react";
+
+const PALETTE = ["#F04491", "#FF7900", "#B64DFF", "#168BFF", "#69E83F"];
+
+const INITIAL_TILES = [
+  { x: "32%", y: "2%", colorIdx: 0, shape: "bow" },
+  { x: "72%", y: "4%", colorIdx: 1, shape: "half" },
+  { x: "16%", y: "28%", colorIdx: 2, shape: "curve" },
+  { x: "52%", y: "28%", colorIdx: 3, shape: "dots" },
+  { x: "72%", y: "28%", colorIdx: 4, shape: "arc" },
+  { x: "72%", y: "53%", colorIdx: 1, shape: "curve" },
+  { x: "52%", y: "75%", colorIdx: 0, shape: "blob" },
 ];
 
-function Shape({ type }) {
-    if (type === "dots") {
-        return (
-            <div className="grid grid-cols-3 gap-1.5">
-                {Array.from({ length: 5 }, (_, i) => (
-                    <i
-                        key={i}
-                        className={`h-3 w-3 rounded-full bg-[#080808] ${i === 1 || i === 3 ? "translate-y-1.5" : ""
-                            }`}
-                    />
-                ))}
-            </div>
-        );
-    }
-
-    if (type === "bow") {
-        return (
-            <div className="flex h-[42%] w-[76%] gap-[3px]">
-                <i className="flex-1 rounded-l-full bg-[#080808]" />
-                <i className="flex-1 rounded-r-full bg-[#080808]" />
-            </div>
-        );
-    }
-
-    if (type === "half") {
-        return (
-            <div className="h-[58%] w-[48%] translate-x-[45%] rounded-l-full bg-[#080808]" />
-        );
-    }
-
-    if (type === "curve") {
-        return (
-            <div className="-rotate-45 h-[52%] w-[52%] rounded-full border-[8px] border-b-transparent border-r-transparent border-[#080808]" />
-        );
-    }
-
-    if (type === "arc") {
-        return (
-            <div className="-rotate-[35deg] h-[55%] w-[55%] rounded-full border-[8px] border-b-[#080808] border-l-[#080808] border-r-transparent border-t-transparent" />
-        );
-    }
-
+function Shape({ type, active }) {
+  if (type === "dots") {
     return (
-        <div className="relative h-[25%] w-[60%] rotate-45 rounded-full bg-[#080808]">
-            <i className="absolute -right-[15%] -top-full aspect-square w-[65%] rounded-full bg-[#080808]" />
-        </div>
+      <div className="grid grid-cols-3 gap-1.5">
+        {Array.from({ length: 5 }, (_, i) => (
+          <i
+            key={i}
+            style={{ transitionDelay: `${i * 35}ms` }}
+            className={`h-3 w-3 rounded-full bg-[#080808] transition-transform duration-300 ease-out ${
+              i === 1 || i === 3
+                ? active
+                  ? "-translate-y-1 scale-110"
+                  : "translate-y-1.5"
+                : active
+                  ? "translate-y-1 scale-90"
+                  : ""
+            }`}
+          />
+        ))}
+      </div>
     );
+  }
+
+  if (type === "bow") {
+    return (
+      <div
+        className={`flex h-[42%] w-[76%] transition-all duration-300 ease-out ${
+          active ? "gap-[9px] scale-95" : "gap-[3px]"
+        }`}
+      >
+        <i
+          className={`flex-1 rounded-l-full bg-[#080808] transition-transform duration-300 ease-out ${
+            active ? "-rotate-6" : ""
+          }`}
+        />
+        <i
+          className={`flex-1 rounded-r-full bg-[#080808] transition-transform duration-300 ease-out ${
+            active ? "rotate-6" : ""
+          }`}
+        />
+      </div>
+    );
+  }
+
+  if (type === "half") {
+    return (
+      <div
+        className={`h-[58%] w-[48%] rounded-l-full bg-[#080808] transition-transform duration-300 ease-out ${
+          active ? "translate-x-[15%] scale-105" : "translate-x-[45%]"
+        }`}
+      />
+    );
+  }
+
+  if (type === "curve") {
+    return (
+      <div
+        className={`h-[52%] w-[52%] rounded-full border-[8px] border-[#080808] border-b-transparent border-r-transparent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          active ? "rotate-[135deg] scale-105" : "-rotate-45"
+        }`}
+      />
+    );
+  }
+
+  if (type === "arc") {
+    return (
+      <div
+        className={`h-[55%] w-[55%] rounded-full border-[8px] border-b-[#080808] border-l-[#080808] border-r-transparent border-t-transparent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          active ? "rotate-[145deg] scale-105" : "-rotate-[35deg]"
+        }`}
+      />
+    );
+  }
+
+  return (
+    <div
+      className={`relative h-[25%] w-[60%] rounded-full bg-[#080808] transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        active ? "rotate-[135deg] scale-110" : "rotate-45"
+      }`}
+    >
+      <i className="absolute -right-[15%] -top-full aspect-square w-[65%] rounded-full bg-[#080808]" />
+    </div>
+  );
 }
 
 export default function TileArtwork() {
-    return (
-        <div className="relative mx-auto aspect-[1.35] w-full max-w-[560px] overflow-hidden bg-[#080808]">
-            <div className="absolute inset-x-[6%] inset-y-[10%] opacity-40">
-                <i className="absolute left-0 top-0 aspect-square w-[22%] border border-[#202020]" />
-                <i className="absolute left-0 top-[35%] aspect-square w-[22%] border border-[#202020]" />
-                <i className="absolute left-[20%] top-[55%] aspect-square w-[22%] border border-[#202020]" />
-            </div>
+  const [hoveredIdx, setHoveredIdx] = useState(null);
+  const [colorOffsets, setColorOffsets] = useState(() =>
+    INITIAL_TILES.map(() => 0)
+  );
 
-            {tiles.map((tile, i) => (
-                <div
-                    key={i}
-                    className="absolute grid aspect-square w-[18%] place-items-center overflow-hidden"
-                    style={{
-                        left: tile.x,
-                        top: tile.y,
-                        backgroundColor: tile.color,
-                    }}
-                >
-                    <Shape type={tile.shape} />
-                </div>
-            ))}
-        </div>
+  const cycleTileColor = (index) => {
+    setColorOffsets((prev) =>
+      prev.map((offset, i) => (i === index ? (offset + 1) % PALETTE.length : offset))
     );
+  };
+
+  const anyHovered = hoveredIdx !== null;
+
+  return (
+    <div className="relative mx-auto aspect-[1.35] w-full max-w-[560px] overflow-hidden bg-[#080808]">
+      {/* Architectural Wireframe Guide Squares (illuminate subtly on hover) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-[6%] inset-y-[10%] transition-opacity duration-300 ${
+          anyHovered ? "opacity-80" : "opacity-40"
+        }`}
+      >
+        <i
+          className={`absolute left-0 top-0 aspect-square w-[22%] border transition-colors duration-300 ${
+            anyHovered ? "border-[#383838]" : "border-[#202020]"
+          }`}
+        />
+        <i
+          className={`absolute left-0 top-[35%] aspect-square w-[22%] border transition-colors duration-300 ${
+            anyHovered ? "border-[#383838]" : "border-[#202020]"
+          }`}
+        />
+        <i
+          className={`absolute left-[20%] top-[55%] aspect-square w-[22%] border transition-colors duration-300 ${
+            anyHovered ? "border-[#383838]" : "border-[#202020]"
+          }`}
+        />
+      </div>
+
+      {/* Interactive Bauhaus Tiles */}
+      {INITIAL_TILES.map((tile, i) => {
+        const isHovered = hoveredIdx === i;
+        // Smooth color shift on hover + persistent click-to-cycle
+        const activeColorIdx =
+          (tile.colorIdx + colorOffsets[i] + (isHovered ? 1 : 0)) %
+          PALETTE.length;
+        const bgColor = PALETTE[activeColorIdx];
+
+        return (
+          <button
+            key={i}
+            type="button"
+            data-cursor="pointer"
+            aria-label={`Interactive geometric tile ${i + 1}`}
+            onMouseEnter={() => setHoveredIdx(i)}
+            onMouseLeave={() => setHoveredIdx((prev) => (prev === i ? null : prev))}
+            onFocus={() => setHoveredIdx(i)}
+            onBlur={() => setHoveredIdx((prev) => (prev === i ? null : prev))}
+            onClick={() => cycleTileColor(i)}
+            className={`group absolute grid aspect-square w-[18%] cursor-pointer place-items-center overflow-hidden outline-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              isHovered
+                ? "z-20 -translate-y-1 scale-[1.07] ring-1 ring-white/40"
+                : anyHovered
+                  ? "z-10 opacity-85"
+                  : "z-10"
+            }`}
+            style={{
+              left: tile.x,
+              top: tile.y,
+              backgroundColor: bgColor,
+              boxShadow: isHovered
+                ? `0 14px 32px -10px ${bgColor}80`
+                : "none",
+            }}
+          >
+            {/* Subtle top-left corner gleam on hover */}
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-black/15 transition-opacity duration-300 ${
+                isHovered ? "opacity-100" : "opacity-0"
+              }`}
+            />
+            <Shape type={tile.shape} active={isHovered} />
+          </button>
+        );
+      })}
+    </div>
+  );
 }

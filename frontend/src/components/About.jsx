@@ -1,6 +1,7 @@
 import React from "react";
 import Reveal from "./Reveal";
 import PageContainer from "./PageContainer";
+import InteractivePixel from "./InteractivePixel";
 
 const PILLARS = [
   {
@@ -116,14 +117,20 @@ const About = () => {
               </div>
             </div>
 
-            {/* 3 Colored Pixel Squares */}
-            <div
-              aria-hidden="true"
-              className="relative z-20 -ml-5 flex flex-col gap-3 self-center pt-4"
-            >
-              <span className="h-7 w-7 -translate-x-2 bg-[#ff7900]" />
-              <span className="h-7 w-7 translate-x-3 bg-[#b64dff]" />
-              <span className="h-7 w-7 -translate-x-4 bg-[#168bff]" />
+            {/* 3 Interactive Colored Pixel Squares */}
+            <div className="relative z-20 -ml-5 flex flex-col gap-3 self-center pt-4">
+              <InteractivePixel
+                initialColor="#FF7900"
+                className="h-7 w-7 -translate-x-2"
+              />
+              <InteractivePixel
+                initialColor="#B64DFF"
+                className="h-7 w-7 translate-x-3"
+              />
+              <InteractivePixel
+                initialColor="#168BFF"
+                className="h-7 w-7 -translate-x-4"
+              />
             </div>
           </div>
         </Reveal>

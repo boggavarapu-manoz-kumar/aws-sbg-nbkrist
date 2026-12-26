@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: awssbg-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.17.1
+      - key: PORT
+        value: 5000
+      - key: DB_PATH
+        value: ./data/awssbg.sqlite
+      - key: SEED_DEMO_EVENTS
+        value: "false"
+      - key: ALLOWED_COLLEGE_EMAIL_DOMAIN
+        value: nbkrist.org
+      - key: EVENTS_CACHE_TTL_MS
+        value: 30000
+      - key: API_RATE_LIMIT_MAX
+        value: 300
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_UPLOAD_FOLDER
+        value: awssbg/events

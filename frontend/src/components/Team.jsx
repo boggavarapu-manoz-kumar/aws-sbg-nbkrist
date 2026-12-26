@@ -16,6 +16,7 @@ const TEAM_MEMBERS = [
         github: "https://github.com/boggavarapu-manoz-kumar",
         linkedin: "https://www.linkedin.com/in/manojboggavarapu/",
         email: "manozkumarboggavarapu@gmail.com",
+        portfolio: "manozz.site"
     },
     {
         name: "G.Venkata Eswar Kumar",
@@ -27,6 +28,7 @@ const TEAM_MEMBERS = [
         github: "https://github.com/blazexr-in",
         linkedin: "https://www.linkedin.com/in/eswar-gadiparthi-35742838a/",
         email: "gadiparthieswar2@gmail.com",
+        portfolio: "https://port-nine-rho-41.vercel.app/"
     },
     {
         name: "K.Balaji Sudarshan Reddy",
@@ -38,6 +40,7 @@ const TEAM_MEMBERS = [
         github: "https://github.com/balajisudarshan",
         linkedin: "https://www.linkedin.com/in/balaji-sudarshan-reddy-kondreddy-9449a3320/",
         email: "kondreddy2007@gmail.com",
+        portfolio: "balajisudarshan.vercel.app"
     },
     {
         name: "P.Mohan Krishna",
@@ -46,6 +49,7 @@ const TEAM_MEMBERS = [
         github: "https://github.com/mohankrishna76808928487",
         linkedin: "https://www.linkedin.com/in/mohan-krishna-pendyala-34aa082b2/",
         email: "mohankrishna7680892848@gmail.com",
+        portfolio: ""
     },
     {
         name: "N.Praveen Kumar",
@@ -57,6 +61,7 @@ const TEAM_MEMBERS = [
         github: "https://github.com/nasinapraveenkumar",
         linkedin: "https://www.linkedin.com/in/praveen-kumar-nasina-5846812b6/",
         email: "nasinapraveenkumar@gmail.com",
+        portfolio: "https://praveenkumar-ten.vercel.app/"
     },
 ];
 

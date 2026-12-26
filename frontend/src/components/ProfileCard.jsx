@@ -1,4 +1,11 @@
+"use client";
+
 import React from "react";
+
+function normalizeUrl(url) {
+  if (!url) return "";
+  return /^https?:\/\//i.test(url) ? url : `https://${url}`;
+}
 
 function formatSocialDisplay(url) {
   if (!url) return "";
@@ -17,10 +24,32 @@ const ProfileCard = ({
   github,
   linkedin,
   email,
+  portfolio,
 }) => {
   const githubHref = github || "https://github.com/";
   const linkedinHref = linkedin || "https://linkedin.com/";
   const emailValue = email || "example@example.com";
+  const portfolioHref = normalizeUrl(portfolio);
+
+  const openPortfolio = () => {
+    if (!portfolioHref) return;
+    window.open(portfolioHref, "_blank", "noopener,noreferrer");
+  };
+
+  const handleCardClick = (e) => {
+    if (!portfolioHref) return;
+    if (e.target instanceof Element && e.target.closest("a")) return;
+    openPortfolio();
+  };
+
+  const handleCardKeyDown = (e) => {
+    if (!portfolioHref) return;
+    if (e.target !== e.currentTarget) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openPortfolio();
+    }
+  };
 
   const socials = [
     {
@@ -85,7 +114,17 @@ const ProfileCard = ({
   ];
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-[260px] flex-col items-center rounded-2xl border border-[#262626] bg-[#0f0f0f] p-4 text-center transition-colors duration-200 hover:border-[#3a3a3a] lg:max-w-none">
+    <div
+      role={portfolioHref ? "link" : undefined}
+      tabIndex={portfolioHref ? 0 : undefined}
+      aria-label={portfolioHref ? `Open ${name}'s portfolio` : undefined}
+      data-cursor={portfolioHref ? "pointer" : undefined}
+      onClick={handleCardClick}
+      onKeyDown={handleCardKeyDown}
+      className={`mx-auto flex h-full w-full max-w-[260px] flex-col items-center rounded-2xl border border-[#262626] bg-[#0f0f0f] p-4 text-center transition-colors duration-200 hover:border-[#3a3a3a] lg:max-w-none ${
+        portfolioHref ? "cursor-pointer" : ""
+      }`}
+    >
       <div className="aspect-square w-full overflow-hidden rounded-xl border border-[#222222] bg-[#181818]">
         {image ? (
           <img

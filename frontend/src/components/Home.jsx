@@ -150,10 +150,10 @@ const Home = () => {
           </div>
 
           <a
-            href="#projects"
+            href="#events"
             className="inline-flex w-full cursor-pointer items-center justify-center rounded border border-[#353535] bg-transparent px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:border-white hover:bg-white/5 sm:w-auto"
           >
-            Explore Projects
+            Explore Events
           </a>
         </div>
       </Reveal>

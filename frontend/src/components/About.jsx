@@ -67,10 +67,10 @@ const About = () => {
           </div>
 
           <a
-            href="#projects"
+            href="#events"
             className="mt-2 inline-flex items-center gap-2 rounded border border-white bg-white px-5 py-2.5 text-sm font-medium text-[#080808] transition-colors duration-200 hover:bg-transparent hover:text-white"
           >
-            <span>Learn More</span>
+            <span>Explore Events</span>
             <span aria-hidden="true">-&gt;</span>
           </a>
         </Reveal>

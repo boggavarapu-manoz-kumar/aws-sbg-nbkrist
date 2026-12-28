@@ -12,16 +12,12 @@ const PageContainer = ({
   className = "",
   children,
 }) => {
-  const heightClass = hero
-    ? "lg:min-h-[calc(100vh-5rem)]"
-    : fullHeight
-      ? "lg:min-h-screen"
-      : "";
+  const heightClass = hero ? "lg:min-h-[calc(100vh-4.5rem)]" : "";
 
   return (
     <Tag
       id={id}
-      className={`mx-auto w-full max-w-7xl scroll-mt-20 px-5 py-16 sm:px-8 md:py-24 ${heightClass} ${className}`}
+      className={`mx-auto w-full max-w-7xl scroll-mt-20 px-5 py-12 sm:px-8 md:py-16 ${heightClass} ${className}`}
     >
       {children}
     </Tag>

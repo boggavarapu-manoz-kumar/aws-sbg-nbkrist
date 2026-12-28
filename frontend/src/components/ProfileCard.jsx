@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 
 function normalizeUrl(url) {
   if (!url) return "";
@@ -125,19 +126,19 @@ const ProfileCard = ({
         portfolioHref ? "cursor-pointer" : ""
       }`}
     >
-      <div className="aspect-square w-full overflow-hidden rounded-xl border border-[#222222] bg-[#181818]">
+      <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-[#222222] bg-[#181818]">
         {image ? (
-          <img
+          <Image
             src={image}
             alt={name}
-            loading="lazy"
-            decoding="async"
+            fill
+            sizes="(max-width: 640px) 260px, (max-width: 1024px) 33vw, 240px"
             style={{
               objectPosition: imagePosition,
               transform: `scale(${imageScale})`,
               transformOrigin: imageOrigin,
             }}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out"
+            className="object-cover transition-transform duration-500 ease-out"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center font-mono text-2xl text-[#525252]">
@@ -161,7 +162,7 @@ const ProfileCard = ({
       <div className="mt-1.5 inline-flex items-center gap-2">
         <span
           aria-hidden="true"
-          className="h-3.5 w-[2.5px] rounded-full bg-[#ff7900]"
+          className="h-3.5 w-[2px] rounded-full bg-[#404040]"
         />
         <span className="text-xs text-[#9a9a9a] sm:text-sm">{role}</span>
       </div>
@@ -174,7 +175,7 @@ const ProfileCard = ({
               target={item.external ? "_blank" : undefined}
               rel={item.external ? "noopener noreferrer" : undefined}
               aria-label={item.aria}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#262626] bg-[#141414] text-[#d4d4d4] transition-colors duration-200 hover:border-[#ff7900] hover:text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#262626] bg-[#141414] text-[#d4d4d4] transition-colors duration-200 hover:border-[#525252] hover:text-white"
             >
               {item.icon}
             </a>
@@ -184,7 +185,7 @@ const ProfileCard = ({
               role="tooltip"
               className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2.5 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded border border-[#353535] bg-[#0a0a0a]/95 px-2.5 py-1.5 text-left opacity-0 shadow-xl backdrop-blur-sm transition-all duration-200 ease-out group-hover/tip:translate-y-0 group-hover/tip:opacity-100 group-focus-within/tip:translate-y-0 group-focus-within/tip:opacity-100"
             >
-              <span className="block font-mono text-[9px] tracking-[0.2em] text-[#ff7900]">
+              <span className="block font-mono text-[9px] tracking-widest text-[#9a9a9a]">
                 {item.label}
               </span>
               <span className="block font-mono text-[11px] text-white">

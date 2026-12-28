@@ -47,7 +47,7 @@ function EventThumbnailFrame({
   const [imgFailed, setImgFailed] = useState(false);
   const src =
     !imgFailed && bannerUrl
-      ? getOptimizedEventThumbnail(bannerUrl, { width: 1280, height: 720 })
+      ? getOptimizedEventThumbnail(bannerUrl, { width: 720, height: 405 })
       : "";
 
   const isOngoing = status === "ongoing";
@@ -90,8 +90,8 @@ function EventThumbnailFrame({
 
       {/* Floating Date Stamp (top-left) */}
       {dateParts && (
-        <div className="absolute left-3 top-3 flex items-center gap-2 rounded border border-[#2c2c2c] bg-[#080808]/90 px-2.5 py-1.5 backdrop-blur-sm">
-          <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#ff7900]">
+        <div className="absolute left-3 top-3 flex items-center gap-2 rounded border border-[#2c2c2c] bg-[#080808]/95 px-2.5 py-1.5">
+          <span className="font-mono text-[10px] font-semibold tracking-wider text-[#d4d4d4]">
             {dateParts.month}
           </span>
           <span className="font-mono text-sm font-semibold leading-none text-white">
@@ -105,7 +105,7 @@ function EventThumbnailFrame({
 
       {/* Floating Status Marker (top-right) */}
       {status && (
-        <div className="absolute right-3 top-3 rounded border border-[#2c2c2c] bg-[#080808]/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] backdrop-blur-sm">
+        <div className="absolute right-3 top-3 rounded border border-[#2c2c2c] bg-[#080808]/95 px-2.5 py-1 font-mono text-[10px] tracking-[0.16em]">
           {isOngoing ? (
             <span className="inline-flex items-center gap-1.5 text-[#69E83F]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#69E83F] animate-pulse" />
@@ -222,13 +222,10 @@ export default function Events() {
       {/* Clean Editorial Header */}
       <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div className="max-w-2xl">
-          <div className="flex items-center gap-3">
-            <span className="h-[2px] w-7 bg-[#ff7900]" />
-            <span className="font-mono text-xs uppercase tracking-[0.24em] text-[#ff7900]">
-              Events &amp; Sessions
-            </span>
-          </div>
-          <h2 className="mt-3 font-mono text-3xl tracking-wide text-white sm:text-4xl lg:text-5xl">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#8c8c8c]">
+            Events &amp; Sessions
+          </span>
+          <h2 className="mt-2 font-mono text-3xl tracking-wide text-white sm:text-4xl lg:text-5xl">
             Community Schedule
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#b6b6b6] sm:text-lg">
@@ -283,10 +280,10 @@ export default function Events() {
                     {String(tabCount).padStart(2, "0")}
                   </sup>
                   <span
-                    className={`pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left bg-[#ff7900] transition-transform duration-300 ease-out ${
+                    className={`pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left bg-white transition-transform duration-300 ease-out ${
                       isActive
                         ? "scale-x-100"
-                        : "scale-x-0 group-hover:scale-x-100 group-hover:bg-white/50"
+                        : "scale-x-0 group-hover:scale-x-100 group-hover:bg-white/40"
                     }`}
                   />
                 </button>
@@ -442,25 +439,7 @@ export default function Events() {
                 <Link
                   href={eventHref}
                   aria-label={`Open event page for ${ev.title}`}
-                  className="absolute inset-0 z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7900]"
-                />
-
-                {/* Precision Corner Reticles */}
-                <span
-                  aria-hidden="true"
-                  className="event-pass-bracket z-20 -left-px -top-px -translate-x-1 -translate-y-1 border-l-2 border-t-2 border-[#ff7900]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="event-pass-bracket z-20 -right-px -top-px translate-x-1 -translate-y-1 border-r-2 border-t-2 border-[#ff7900]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="event-pass-bracket z-20 -bottom-px -left-px -translate-x-1 translate-y-1 border-b-2 border-l-2 border-[#ff7900]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="event-pass-bracket z-20 -bottom-px -right-px translate-x-1 translate-y-1 border-b-2 border-r-2 border-[#ff7900]"
+                  className="absolute inset-0 z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
                 />
 
                 {/* High-Clarity 16:9 Cloudinary Thumbnail Frame */}
@@ -490,14 +469,14 @@ export default function Events() {
                           ? "font-semibold text-[#69E83F]"
                           : isPast
                             ? "text-[#666666]"
-                            : "text-[#ff7900]"
+                            : "text-[#d4d4d4]"
                       }`}
                     >
                       {relative.toUpperCase()}
                     </span>
                   </div>
 
-                  <h3 className="mt-3 font-mono text-lg font-medium leading-snug text-white transition-colors group-hover:text-[#ff9900] sm:text-xl">
+                  <h3 className="mt-3 font-mono text-lg font-medium leading-snug text-white sm:text-xl">
                     {ev.title}
                   </h3>
 

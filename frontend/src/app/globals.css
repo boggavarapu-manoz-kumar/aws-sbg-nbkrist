@@ -205,7 +205,6 @@ pre::selection {
   width: 0;
   height: 0;
   transform-origin: 0 0;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
   transition: transform 100ms ease-out;
 }
 

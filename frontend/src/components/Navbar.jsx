@@ -189,29 +189,40 @@ const Navbar = () => {
 
     if (sections.length === 0) return;
 
+    let rafId = 0;
+
     const updateActiveOnScroll = () => {
+      rafId = 0;
       const atBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 24;
 
-      if (atBottom) {
-        setActiveLink(sections[sections.length - 1].label);
-        return;
-      }
-
-      const offset = 140;
       let current = sections[0].label;
-      for (const section of sections) {
-        if (section.el.getBoundingClientRect().top <= offset) {
-          current = section.label;
+      if (atBottom) {
+        current = sections[sections.length - 1].label;
+      } else {
+        const offset = 140;
+        for (const section of sections) {
+          if (section.el.getBoundingClientRect().top <= offset) {
+            current = section.label;
+          }
         }
       }
-      setActiveLink(current);
+
+      setActiveLink((prev) => (prev === current ? prev : current));
+    };
+
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(updateActiveOnScroll);
     };
 
     updateActiveOnScroll();
-    window.addEventListener("scroll", updateActiveOnScroll, { passive: true });
-    return () => window.removeEventListener("scroll", updateActiveOnScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   const searchResults = useMemo(() => {
@@ -527,7 +538,7 @@ const Navbar = () => {
                         >
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff7900]">
+                              <span className="font-mono text-[10px] uppercase tracking-wider text-[#8c8c8c]">
                                 {item.group}
                               </span>
                               {item.badge && (

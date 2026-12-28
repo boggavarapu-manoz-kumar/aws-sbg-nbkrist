@@ -102,23 +102,23 @@ const Team = () => {
                 <Reveal className="mx-auto flex max-w-2xl flex-col items-center text-center">
                     <div className="flex w-full items-center justify-center gap-4">
                         <span className="h-px flex-1 max-w-[110px] bg-[#262626]" />
-                        <span className="font-mono text-xs tracking-[0.25em] text-[#ff7900]">
+                        <span className="font-mono text-xs tracking-widest text-[#8c8c8c]">
                             OUR TEAM
                         </span>
                         <span className="h-px flex-1 max-w-[110px] bg-[#262626]" />
                     </div>
 
-                    <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+                    <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
                         Meet the 5 members
                     </h2>
 
-                    <p className="mt-3 text-sm text-[#9a9a9a] sm:text-base">
+                    <p className="mt-2.5 text-sm text-[#9a9a9a] sm:text-base">
                         Behind the group, building together with AWS.
                     </p>
                 </Reveal>
 
                 {/* 5-Member Grid */}
-                <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+                <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
                     {TEAM_MEMBERS.map((member, idx) => (
                         <Reveal key={member.name} delay={idx * 70} className="h-full">
                             <ProfileCard {...member} />
@@ -129,10 +129,10 @@ const Team = () => {
                 {/* Join Our Team Editorial CTA */}
                 <Reveal
                     delay={120}
-                    className="mt-12 flex flex-col items-start justify-between gap-5 rounded-lg border border-[#242424] bg-[#0c0c0c] p-6 sm:flex-row sm:items-center sm:p-7"
+                    className="mt-8 flex flex-col items-start justify-between gap-5 rounded-lg border border-[#242424] bg-[#0c0c0c] p-6 sm:flex-row sm:items-center sm:p-7"
                 >
                     <div>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#ff7900]">
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-[#8c8c8c]">
                             Student Builders · NBKRIST
                         </span>
                         <h3 className="mt-1.5 font-mono text-lg text-white sm:text-xl">
@@ -160,7 +160,7 @@ const Team = () => {
                 {/* Bottom AWS Divider */}
                 <Reveal
                     delay={150}
-                    className="mt-12 flex items-center justify-center gap-5"
+                    className="mt-8 flex items-center justify-center gap-5"
                 >
                     <span className="h-px flex-1 max-w-[140px] bg-[#262626]" />
                     <img
